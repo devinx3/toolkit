@@ -31,7 +31,14 @@ const getFirstScriptByUrl = async (url, secretKey) => {
 const getScript = async () => {
     let shareData = search.get("shareData");
     if (!shareData && search.has("shareData")) {
-        shareData = window.prompt("请输入分享的数据", shareData);
+        shareData = window.prompt("请输入分享的数据或者分享链接", shareData);
+        try {
+            // 当成 URL 处理, 获取 shareData 参数
+            let urlData = createSearch(shareData).get("shareData");
+            if (urlData) shareData = urlData;
+        } catch(e) {
+          // ignore
+        }
     }
     if (shareData) {
         return restoreByShareData(shareData);
